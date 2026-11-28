@@ -1,6 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
 
-// تایپ کتاب (بر اساس دیتابیس شما)
 export interface BookType {
   id: string;
   title: string;
@@ -14,17 +13,17 @@ export interface BookType {
 
 export function useBooks() {
   return useQuery({
-    queryKey: ['books'], // کلید کش برای کتاب‌ها
+    queryKey: ['books'],
     queryFn: async () => {
-      // آدرس API بک‌اند خودت رو اینجا بذار (پورت 3001 معمولاً برای json-server هست)
-      // اگر Express داری ممکنه /api/books باشه
-      const response = await fetch('http://localhost:3001/books');
+      // استفاده از لینک Raw گیت‌هاب
+      const response = await fetch('https://raw.githubusercontent.com/MobinDe/ketab-be-ketab/main/db.json');
       
       if (!response.ok) {
         throw new Error('خطا در دریافت کتاب‌ها از سرور');
       }
       
-      return response.json() as Promise<BookType[]>;
+      const data = await response.json();
+      return data.books as BookType[]; // فقط آرایه کتاب‌ها رو جدا می‌کنیم
     },
   });
 }
